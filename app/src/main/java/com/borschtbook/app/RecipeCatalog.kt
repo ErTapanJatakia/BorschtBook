@@ -169,7 +169,7 @@ object RecipeCatalog {
                 CookingStep("Сформируйте небольшие сырники и слегка обваляйте в муке.", "Shape small cakes and dust lightly with flour."),
                 CookingStep("Обжарьте на среднем огне с двух сторон до золотистой корочки.", "Pan-fry over medium heat until golden on both sides.", 4)
             )
-        )
+        ),
         Recipe(
             id = "okroshka", titleRu = "Окрошка", titleEn = "Okroshka chilled soup",
             descriptionRu = "Освежающий холодный суп с овощами, яйцом и кефиром.",
