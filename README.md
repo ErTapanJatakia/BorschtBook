@@ -10,6 +10,8 @@ BorschtBook is an offline-first Android cookbook focused on practical home cooki
 - Russian (`ru-RU`) default with English (India, `en-IN`) interface toggle
 - Starter recipe catalogue: borscht, pelmeni, blini, shchi and syrniki
 - Ingredient checklists and automatic serving-size scaling
+- On-device persistence for language preference, serving sizes and checked ingredients
+- Localized ingredient units and decimal separators
 - Sequential cooking instructions and in-app countdown timers
 - Phone and tablet-friendly responsive content width
 - Offline-first: recipe content is bundled with the app; no account or network connection is required
