@@ -170,6 +170,77 @@ object RecipeCatalog {
                 CookingStep("Обжарьте на среднем огне с двух сторон до золотистой корочки.", "Pan-fry over medium heat until golden on both sides.", 4)
             )
         )
+        Recipe(
+            id = "okroshka", titleRu = "Окрошка", titleEn = "Okroshka chilled soup",
+            descriptionRu = "Освежающий холодный суп с овощами, яйцом и кефиром.",
+            descriptionEn = "A refreshing chilled soup with vegetables, egg and kefir.",
+            baseServings = 4, totalMinutes = 30,
+            ingredients = listOf(
+                Ingredient("Картофель", "Potatoes", 300.0, "г"), Ingredient("Огурцы", "Cucumbers", 250.0, "г"),
+                Ingredient("Редис", "Radishes", 150.0, "г"), Ingredient("Яйца", "Eggs", 3.0, "шт."),
+                Ingredient("Кефир", "Kefir", 800.0, "мл"), Ingredient("Зелёный лук", "Spring onion", 40.0, "г"),
+                Ingredient("Укроп", "Dill", 20.0, "г")
+            ),
+            steps = listOf(
+                CookingStep("Отварите картофель и яйца, затем полностью остудите.", "Boil the potatoes and eggs, then cool completely."),
+                CookingStep("Нарежьте картофель, яйца, огурцы и редис небольшими кубиками.", "Dice the potatoes, eggs, cucumbers and radishes."),
+                CookingStep("Измельчите зелёный лук и укроп, смешайте с овощами.", "Chop the spring onion and dill and mix with the vegetables."),
+                CookingStep("Залейте кефиром, перемешайте и охладите перед подачей.", "Pour in the kefir, stir and chill before serving.", 15)
+            )
+        ),
+        Recipe(
+            id = "beef-stroganoff", titleRu = "Бефстроганов", titleEn = "Beef stroganoff",
+            descriptionRu = "Нежная говядина в сливочном соусе с луком.",
+            descriptionEn = "Tender strips of beef in a creamy onion sauce.",
+            baseServings = 4, totalMinutes = 45,
+            ingredients = listOf(
+                Ingredient("Говядина", "Beef", 600.0, "г"), Ingredient("Лук", "Onion", 150.0, "г"),
+                Ingredient("Сметана", "Sour cream", 200.0, "г"), Ingredient("Горчица", "Mustard", 1.0, "ст. л."),
+                Ingredient("Мука", "Flour", 1.0, "ст. л."), Ingredient("Растительное масло", "Vegetable oil", 2.0, "ст. л.")
+            ),
+            steps = listOf(
+                CookingStep("Нарежьте говядину тонкими полосками поперёк волокон.", "Slice the beef into thin strips across the grain."),
+                CookingStep("Быстро обжарьте мясо порциями на горячей сковороде.", "Brown the beef quickly in batches in a hot pan."),
+                CookingStep("Добавьте нарезанный лук и готовьте до мягкости.", "Add sliced onion and cook until softened.", 6),
+                CookingStep("Вмешайте муку, сметану и горчицу; тушите до полной готовности мяса.", "Stir in flour, sour cream and mustard; simmer until the beef is fully cooked.", 15)
+            )
+        ),
+        Recipe(
+            id = "rassolnik", titleRu = "Рассольник", titleEn = "Rassolnik pickle soup",
+            descriptionRu = "Сытный суп с солёными огурцами, перловкой и овощами.",
+            descriptionEn = "A hearty soup with pickled cucumbers, pearl barley and vegetables.",
+            baseServings = 4, totalMinutes = 90,
+            ingredients = listOf(
+                Ingredient("Перловая крупа", "Pearl barley", 100.0, "г"), Ingredient("Картофель", "Potatoes", 300.0, "г"),
+                Ingredient("Солёные огурцы", "Pickled cucumbers", 200.0, "г"), Ingredient("Морковь", "Carrot", 100.0, "г"),
+                Ingredient("Лук", "Onion", 100.0, "г"), Ingredient("Бульон", "Stock", 1.8, "л")
+            ),
+            steps = listOf(
+                CookingStep("Промойте перловку и отварите почти до мягкости.", "Rinse pearl barley and simmer until nearly tender.", 35),
+                CookingStep("Доведите бульон до кипения и добавьте нарезанный картофель.", "Bring stock to a boil and add diced potatoes."),
+                CookingStep("Обжарьте лук и морковь, добавьте нарезанные солёные огурцы.", "Sauté onion and carrot, then add diced pickled cucumbers.", 8),
+                CookingStep("Добавьте перловку и овощи в суп, варите до мягкости картофеля.", "Add barley and vegetables; simmer until potatoes are tender.", 15)
+            )
+        ),
+        Recipe(
+            id = "pirozhki", titleRu = "Пирожки с капустой", titleEn = "Cabbage pirozhki",
+            descriptionRu = "Мягкие печёные пирожки с тушёной капустной начинкой.",
+            descriptionEn = "Soft baked pastries filled with gently cooked cabbage.",
+            baseServings = 8, totalMinutes = 100,
+            ingredients = listOf(
+                Ingredient("Пшеничная мука", "Wheat flour", 500.0, "г"), Ingredient("Молоко", "Milk", 250.0, "мл"),
+                Ingredient("Сухие дрожжи", "Dried yeast", 7.0, "г"), Ingredient("Капуста", "Cabbage", 500.0, "г"),
+                Ingredient("Лук", "Onion", 100.0, "г"), Ingredient("Яйцо", "Egg", 1.0, "шт."),
+                Ingredient("Растительное масло", "Vegetable oil", 2.0, "ст. л.")
+            ),
+            steps = listOf(
+                CookingStep("Смешайте тёплое молоко, дрожжи и немного муки; оставьте до появления пены.", "Mix warm milk, yeast and a little flour; leave until foamy.", 10),
+                CookingStep("Добавьте оставшуюся муку и масло, замесите тесто и дайте ему подняться.", "Add remaining flour and oil, knead and let the dough rise.", 45),
+                CookingStep("Потушите капусту с луком до мягкости и остудите начинку.", "Cook cabbage with onion until soft, then cool the filling.", 15),
+                CookingStep("Разделите тесто, добавьте начинку, защипните края и смажьте яйцом.", "Divide the dough, add filling, seal the edges and brush with egg."),
+                CookingStep("Выпекайте в разогретой духовке до золотистого цвета.", "Bake in a preheated oven until golden brown.", 20)
+            )
+        )
     )
 }
 
