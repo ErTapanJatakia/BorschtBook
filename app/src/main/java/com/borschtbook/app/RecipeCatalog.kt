@@ -31,9 +31,22 @@ fun scaledAmount(amount: Double, baseServings: Int, targetServings: Int): Double
     return amount * targetServings / baseServings
 }
 
-fun formatAmount(amount: Double): String {
+fun formatAmount(amount: Double, decimalSeparator: Char = '.'): String {
     val rounded = (amount * 10.0).toLong() / 10.0
-    return if (rounded % 1.0 == 0.0) rounded.toLong().toString() else rounded.toString()
+    val formatted = if (rounded % 1.0 == 0.0) rounded.toLong().toString() else rounded.toString()
+    return if (decimalSeparator == ',') formatted.replace('.', ',') else formatted
+}
+
+fun displayUnit(unit: String, english: Boolean): String {
+    if (!english) return unit
+    return when (unit) {
+        "г" -> "g"
+        "мл" -> "ml"
+        "шт." -> "pcs"
+        "ст. л." -> "tbsp"
+        "л" -> "L"
+        else -> unit
+    }
 }
 
 object RecipeCatalog {
