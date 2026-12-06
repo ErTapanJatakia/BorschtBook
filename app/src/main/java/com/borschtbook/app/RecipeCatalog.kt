@@ -27,6 +27,26 @@ data class Recipe(
     val steps: List<CookingStep>
 )
 
+enum class RecipeCategory {
+    ALL, SOUP, MAIN, BAKED, BREAKFAST;
+
+    fun label(english: Boolean): String = when (this) {
+        ALL -> if (english) "All" else "Все"
+        SOUP -> if (english) "Soups" else "Супы"
+        MAIN -> if (english) "Main dishes" else "Основные блюда"
+        BAKED -> if (english) "Baked & pancakes" else "Выпечка и блины"
+        BREAKFAST -> if (english) "Breakfast" else "Завтраки"
+    }
+}
+
+fun recipeCategory(recipe: Recipe): RecipeCategory = when (recipe.id) {
+    "borscht", "shchi", "okroshka", "rassolnik" -> RecipeCategory.SOUP
+    "pelmeni", "beef-stroganoff" -> RecipeCategory.MAIN
+    "blini", "pirozhki" -> RecipeCategory.BAKED
+    "syrniki" -> RecipeCategory.BREAKFAST
+    else -> RecipeCategory.MAIN
+}
+
 fun scaledAmount(amount: Double, baseServings: Int, targetServings: Int): Double {
     require(baseServings > 0) { "baseServings must be positive" }
     require(targetServings > 0) { "targetServings must be positive" }
