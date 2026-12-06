@@ -39,6 +39,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
@@ -53,13 +54,15 @@ class MainActivity : ComponentActivity() {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun BorschtBookApp() {
-    var english by rememberSaveable { mutableStateOf(false) }
+    val context = LocalContext.current
+    val preferences = remember(context) { context.getSharedPreferences("borschtbook_preferences", android.content.Context.MODE_PRIVATE) }
+    var english by rememberSaveable { mutableStateOf(preferences.getBoolean("english", false)) }
     var selectedRecipeId by rememberSaveable { mutableStateOf<String?>(null) }
     var servings by rememberSaveable { mutableIntStateOf(4) }
     var stepIndex by rememberSaveable { mutableIntStateOf(0) }
     var timerSeconds by rememberSaveable { mutableIntStateOf(0) }
     var timerRunning by rememberSaveable { mutableStateOf(false) }
-    var checkedIngredients by remember { mutableStateOf(setOf<String>()) }
+    var checkedIngredients by remember { mutableStateOf(preferences.getStringSet("checked_ingredients", emptySet()).orEmpty().toSet()) }
 
     val recipe = RecipeCatalog.all.firstOrNull { it.id == selectedRecipeId }
     val title = if (english) "BorschtBook" else "БорщБук"
@@ -84,7 +87,10 @@ private fun BorschtBookApp() {
                     TopAppBar(
                         title = { Text(title, fontWeight = FontWeight.SemiBold) },
                         actions = {
-                            TextButton(onClick = { english = !english }) {
+                            TextButton(onClick = {
+                                english = !english
+                                preferences.edit().putBoolean("english", english).apply()
+                            }) {
                                 Text(if (english) "РУС" else "ENG")
                             }
                         }
@@ -100,9 +106,10 @@ private fun BorschtBookApp() {
                             english = english,
                             onRecipeClick = { id ->
                                 selectedRecipeId = id
-                                servings = RecipeCatalog.all.first { it.id == id }.baseServings
+                                val selected = RecipeCatalog.all.first { it.id == id }
+                                servings = preferences.getInt("servings_$id", selected.baseServings).coerceIn(1, 20)
                                 stepIndex = 0
-                                checkedIngredients = emptySet()
+                                checkedIngredients = preferences.getStringSet("checked_ingredients", emptySet()).orEmpty().filterTo(mutableSetOf()) { it.startsWith("$id-") }
                                 timerSeconds = 0
                                 timerRunning = false
                             }
@@ -120,12 +127,19 @@ private fun BorschtBookApp() {
                                 selectedRecipeId = null
                                 timerRunning = false
                             },
-                            onServingsChange = { servings = it },
+                            onServingsChange = {
+                                servings = it
+                                preferences.edit().putInt("servings_${recipe.id}", it).apply()
+                            },
                             onIngredientToggle = { key ->
-                                checkedIngredients = if (key in checkedIngredients) {
+                                checkedIngredients = (if (key in checkedIngredients) {
                                     checkedIngredients - key
                                 } else {
                                     checkedIngredients + key
+                                }).also { updated ->
+                                    val stored = preferences.getStringSet("checked_ingredients", emptySet()).orEmpty().toMutableSet()
+                                    if (key in updated) stored.add(key) else stored.remove(key)
+                                    preferences.edit().putStringSet("checked_ingredients", stored).apply()
                                 }
                             },
                             onStepChange = { stepIndex = it },
