@@ -40,6 +40,26 @@ class RecipeScalingTest {
         assertEquals("tbsp", displayUnit("ст. л.", english = true))
     }
 
+    @Test
+    fun searchesEnglishIngredientNames() {
+        assertEquals(listOf("borscht"), searchRecipes(RecipeCatalog.all, "beetroot", english = true).map { it.id })
+    }
+
+    @Test
+    fun searchesRussianRecipeTitles() {
+        assertEquals(listOf("pelmeni"), searchRecipes(RecipeCatalog.all, "пельмени", english = false).map { it.id })
+    }
+
+    @Test
+    fun blankSearchReturnsEntireCatalogue() {
+        assertEquals(RecipeCatalog.all, searchRecipes(RecipeCatalog.all, "  ", english = true))
+    }
+
+    @Test
+    fun searchIsCaseInsensitiveAndTrimsWhitespace() {
+        assertEquals(listOf("borscht"), searchRecipes(RecipeCatalog.all, "  BEETROOT ", english = true).map { it.id })
+    }
+
     @Test(expected = IllegalArgumentException::class)
     fun rejectsZeroServings() {
         scaledAmount(100.0, baseServings = 4, targetServings = 0)
