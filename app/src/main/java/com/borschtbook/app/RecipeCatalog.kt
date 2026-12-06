@@ -172,3 +172,24 @@ object RecipeCatalog {
         )
     )
 }
+
+/**
+ * Searches the bundled catalogue using the active display language.
+ * Matching is local and case-insensitive; no network access is required.
+ */
+fun searchRecipes(recipes: List<Recipe>, query: String, english: Boolean): List<Recipe> {
+    val normalizedQuery = query.trim().lowercase()
+    if (normalizedQuery.isEmpty()) return recipes
+    return recipes.filter { recipe ->
+        val searchableText = buildString {
+            append(if (english) recipe.titleEn else recipe.titleRu)
+            append(' ')
+            append(if (english) recipe.descriptionEn else recipe.descriptionRu)
+            recipe.ingredients.forEach { ingredient ->
+                append(' ')
+                append(if (english) ingredient.nameEn else ingredient.nameRu)
+            }
+        }.lowercase()
+        normalizedQuery in searchableText
+    }
+}

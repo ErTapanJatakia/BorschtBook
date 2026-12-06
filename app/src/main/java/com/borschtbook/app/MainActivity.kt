@@ -24,6 +24,7 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -165,6 +166,8 @@ private fun RecipeList(
     english: Boolean,
     onRecipeClick: (String) -> Unit
 ) {
+    var searchQuery by rememberSaveable { mutableStateOf("") }
+    val filteredRecipes = remember(searchQuery, english) { searchRecipes(RecipeCatalog.all, searchQuery, english) }
     Column(
         modifier = Modifier.widthIn(max = 760.dp).fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)
     ) {
@@ -178,11 +181,25 @@ private fun RecipeList(
             style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.padding(top = 4.dp, bottom = 14.dp)
         )
+        OutlinedTextField(
+            value = searchQuery,
+            onValueChange = { searchQuery = it },
+            modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp),
+            singleLine = true,
+            label = { Text(if (english) "Search recipes or ingredients" else "Поиск рецептов и ингредиентов") }
+        )
+        if (filteredRecipes.isEmpty()) {
+            Text(
+                text = if (english) "No recipes found. Try another name or ingredient." else "Рецепты не найдены. Попробуйте другое название или ингредиент.",
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.padding(vertical = 16.dp)
+            )
+        }
         LazyColumn(
             contentPadding = PaddingValues(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            itemsIndexed(RecipeCatalog.all, key = { _, item -> item.id }) { _, item ->
+            itemsIndexed(filteredRecipes, key = { _, item -> item.id }) { _, item ->
                 Card(
                     modifier = Modifier.fillMaxWidth().clickable { onRecipeClick(item.id) }
                 ) {
