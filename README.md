@@ -4,13 +4,17 @@
 
 BorschtBook is an offline-first Android cookbook focused on practical home cooking and traditional Russian recipes.
 
-## Product direction
+## V1 product scope
 
-- Native Android application; phone and tablet layouts
-- Russian (`ru-RU`) default, English (India, `en-IN`) secondary
-- Traditional recipe collection: borscht, pelmeni, blini, shchi, syrniki and more
-- Portion scaling, ingredient checklists and cooking timers
-- Local-first storage; no account, backend, analytics SDK or network dependency in V1
+- Native Android application built with Kotlin and Jetpack Compose
+- Russian (`ru-RU`) default with English (India, `en-IN`) interface toggle
+- Starter recipe catalogue: borscht, pelmeni, blini, shchi and syrniki
+- Ingredient checklists and automatic serving-size scaling
+- On-device persistence for language preference, serving sizes and checked ingredients
+- Localized ingredient units and decimal separators
+- Sequential cooking instructions and in-app countdown timers
+- Phone and tablet-friendly responsive content width
+- Offline-first: recipe content is bundled with the app; no account or network connection is required
 - Free-only development and release infrastructure
 
 ## V1 principles
@@ -18,16 +22,19 @@ BorschtBook is an offline-first Android cookbook focused on practical home cooki
 1. Recipes remain readable without an internet connection.
 2. Ingredient quantities scale predictably with servings.
 3. Cooking steps are clear, sequential and accessible.
-4. Language selection and saved preferences persist locally.
-5. No paid APIs, subscriptions, cloud services or runtime permissions without a demonstrated need.
+4. No paid APIs, subscriptions, cloud services or unnecessary runtime permissions.
+5. User data stays on-device.
 
-## Development
+## Build
 
-The Android application source lives in `app/`. Build and test instructions will be maintained here as the project scaffold is integrated.
+The Android project uses Gradle, JDK 17 and Android Gradle Plugin. The GitHub Actions workflow runs a debug assembly and unit tests on pushes and pull requests to `main`.
 
-## Status
+## Release
 
-Repository initialized. Application implementation and automated checks are the next engineering milestones.
+- Application ID: `com.borschtbook.app`
+- Initial version: `1.0.0 (versionCode 1)`
+- Store target: RuStore
+- Signing: independent release keystore; credentials must be stored only in GitHub Actions secrets and never committed.
 
 ## License
 

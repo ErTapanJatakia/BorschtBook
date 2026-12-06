@@ -1,0 +1,40 @@
+package com.borschtbook.app
+
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+class RecipeScalingTest {
+    @Test
+    fun scalesIngredientAmountsForDoubledServings() {
+        assertEquals(600.0, scaledAmount(300.0, baseServings = 4, targetServings = 8), 0.001)
+    }
+
+    @Test
+    fun preservesAmountsForBaseServings() {
+        assertEquals(180.0, scaledAmount(180.0, baseServings = 4, targetServings = 4), 0.001)
+    }
+
+    @Test
+    fun formatsWholeAndFractionalAmounts() {
+        assertEquals("2", formatAmount(2.0))
+        assertEquals("1.5", formatAmount(1.5))
+    }
+
+    @Test
+    fun formatsDecimalsForRussianAndEnglish() {
+        assertEquals("1,5", formatAmount(1.5, ','))
+        assertEquals("1.5", formatAmount(1.5, '.'))
+    }
+
+    @Test
+    fun localizesIngredientUnits() {
+        assertEquals("г", displayUnit("г", english = false))
+        assertEquals("g", displayUnit("г", english = true))
+        assertEquals("tbsp", displayUnit("ст. л.", english = true))
+    }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun rejectsZeroServings() {
+        scaledAmount(100.0, baseServings = 4, targetServings = 0)
+    }
+}
