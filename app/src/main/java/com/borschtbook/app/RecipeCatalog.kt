@@ -1,5 +1,7 @@
 package com.borschtbook.app
 
+import kotlin.math.round
+
 data class Ingredient(
     val nameRu: String,
     val nameEn: String,
@@ -32,7 +34,7 @@ fun scaledAmount(amount: Double, baseServings: Int, targetServings: Int): Double
 }
 
 fun formatAmount(amount: Double, decimalSeparator: Char = '.'): String {
-    val rounded = (amount * 10.0).toLong() / 10.0
+    val rounded = round(amount * 10.0) / 10.0
     val formatted = if (rounded % 1.0 == 0.0) rounded.toLong().toString() else rounded.toString()
     return if (decimalSeparator == ',') formatted.replace('.', ',') else formatted
 }
