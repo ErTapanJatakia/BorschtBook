@@ -40,6 +40,17 @@ class RecipeScalingTest {
         assertEquals("tbsp", displayUnit("ст. л.", english = true))
     }
 
+    @Test
+    fun catalogueContainsNineRecipesWithUniqueIds() {
+        assertEquals(9, RecipeCatalog.all.size)
+        assertEquals(9, RecipeCatalog.all.map { it.id }.toSet().size)
+    }
+
+    @Test
+    fun everyRecipeHasIngredientsAndCookingSteps() {
+        assertEquals(true, RecipeCatalog.all.all { it.ingredients.isNotEmpty() && it.steps.isNotEmpty() })
+    }
+
     @Test(expected = IllegalArgumentException::class)
     fun rejectsZeroServings() {
         scaledAmount(100.0, baseServings = 4, targetServings = 0)
