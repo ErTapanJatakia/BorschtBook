@@ -93,3 +93,11 @@ The repository contains a manual signed-APK workflow. Configure these GitHub Act
 - `ANDROID_KEY_PASSWORD`
 
 Never commit the keystore, its password, or a Base64 copy to the repository.
+
+### Approved release certificate
+
+The BorschtBook v1 release identity is pinned in the manual release workflow. The workflow verifies the APK signature with `apksigner` and rejects an APK whose signer certificate fingerprint differs from this approved SHA-256:
+
+`EF:4A:64:35:D8:8F:41:5B:73:6A:23:61:3B:0C:4D:6C:B1:51:B1:C7:F2:A7:44:0E:6C:A4:35:C6:33:62:EF:58`
+
+Keep the existing release keystore and its GitHub Actions secrets unchanged. Never commit the keystore, private key, passwords, or Base64 keystore material.
