@@ -38,6 +38,9 @@ The Android project uses Gradle, JDK 17 and Android Gradle Plugin. The GitHub Ac
 - Initial version: `1.0.0 (versionCode 1)`
 - Store target: RuStore
 - Signing: independent release keystore; credentials must be stored only in GitHub Actions secrets and never committed.
+- Signed APK workflow: Actions → Android Release → Run workflow (manual only).
+- Required repository secrets: `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`.
+- Release output: `BorschtBook-Android-v1.0.0` workflow artifact (14-day retention).
 
 ## License
 
