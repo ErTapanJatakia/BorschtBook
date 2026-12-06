@@ -71,6 +71,20 @@ class RecipeScalingTest {
         assertEquals(true, RecipeCatalog.all.all { it.ingredients.isNotEmpty() && it.steps.isNotEmpty() })
     }
 
+    @Test
+    fun classifiesAllNineRecipesIntoExpectedCategories() {
+        assertEquals(4, RecipeCatalog.all.count { recipeCategory(it) == RecipeCategory.SOUP })
+        assertEquals(2, RecipeCatalog.all.count { recipeCategory(it) == RecipeCategory.MAIN })
+        assertEquals(2, RecipeCatalog.all.count { recipeCategory(it) == RecipeCategory.BAKED })
+        assertEquals(1, RecipeCatalog.all.count { recipeCategory(it) == RecipeCategory.BREAKFAST })
+    }
+
+    @Test
+    fun categoryLabelsAreLocalized() {
+        assertEquals("Soups", RecipeCategory.SOUP.label(english = true))
+        assertEquals("Супы", RecipeCategory.SOUP.label(english = false))
+    }
+
     @Test(expected = IllegalArgumentException::class)
     fun rejectsZeroServings() {
         scaledAmount(100.0, baseServings = 4, targetServings = 0)
