@@ -21,6 +21,13 @@ class RecipeScalingTest {
     }
 
     @Test
+    fun roundsQuantitiesToNearestTenthInsteadOfTruncating() {
+        assertEquals("2", formatAmount(1.99))
+        assertEquals("1.9", formatAmount(1.94))
+        assertEquals("2", formatAmount(1.99, ','))
+    }
+
+    @Test
     fun formatsDecimalsForRussianAndEnglish() {
         assertEquals("1,5", formatAmount(1.5, ','))
         assertEquals("1.5", formatAmount(1.5, '.'))
