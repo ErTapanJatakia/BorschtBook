@@ -298,7 +298,7 @@ private fun RecipeDetails(
                 Column(modifier = Modifier.weight(1f)) {
                     Text(if (english) ingredient.nameEn else ingredient.nameRu)
                     Text(
-                        "${formatAmount(scaledAmount(ingredient.amount, recipe.baseServings, servings))} ${ingredient.unit}",
+                        "${formatAmount(scaledAmount(ingredient.amount, recipe.baseServings, servings), if (english) '.' else ',')} ${displayUnit(ingredient.unit, english)}",
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.primary
                     )
